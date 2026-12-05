@@ -294,7 +294,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
   <p class="src" style="color:var(--soft);font-size:14px;margin-top:12px">These conservation activities are supported by government agencies, conservation centers, and volunteers (DENR CALABARZON, 2025; Philippine Information Agency, 2023).</p>
   <div class="center">
    <img src="img/awareness.jpg" alt="Two children at the shore holding signs that say Stop Ocean Pollution">
-   <div><h3>Meet the Pawikan Conservation Center!</h3><p style="font-weight:700;font-style:italic;margin:0 0 8px">"Did you know that there are organizations dedicated to protecting my fellow Pawikans? Let's get to know one of them!"</p><p style="margin:0">The Pawikan Conservation Center works toward protecting Pawikans and their natural habitats through education, community involvement, and sustainable practices. It encourages public participation in conserving sea turtles and maintaining the balance of marine ecosystems.</p></div>
+   <div><h3>Meet the Pawikan Conservation Center!</h3><p style="font-weight:700;font-style:italic;margin:0 0 8px">"Did you know that there are organizations dedicated to protecting my fellow Pawikans? Let's get to know one of them!"</p><p style="margin:0">The Pawikan Conservation Center works toward protecting Pawikans and their natural habitats through education, community involvement, and sustainable practices. It encourages public participation in conserving sea turtles and maintaining the balance of marine ecosystems.</p><p style="margin-top:16px"><a class="btn" href="https://www.facebook.com/BantayPawikanIncorporated" target="_blank" rel="noopener noreferrer" style="margin-top:8px">Connect with Bantay Pawikan</a></p></div>
   </div>
  </div>
 </section>
@@ -375,9 +375,9 @@ footer b{color:#fff;font-family:Fredoka,sans-serif;font-weight:600}
 
 <script>
 {
- const crew=[["Joshua Cardines","#ff6b4a"],["Lille Locaylocay","#2fa84f"],["Mekaela Patayan","#0b6fa4"],["Russel-an Polintan","#f2a900"],["Riley Bongcawil","#9b5de5"]];
+ const crew=[["Joshua Cardines","#ff6b4a","img/joshua.jpg"],["Lille Locaylocay","#2fa84f","img/lille.jpeg"],["Mekaela Patayan","#0b6fa4"],["Russel-an Polintan","#f2a900"],["Riley Bongcawil","#9b5de5"]];
  const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2);
- document.getElementById('crew').innerHTML=crew.map(([n,c])=>`<div class="mate"><div class="face" style="background:${c}">${ini(n)}</div><b>${n}</b></div>`).join('');
+ document.getElementById('crew').innerHTML=crew.map(([n,c,image])=>`<div class="mate"><div class="face" style="background:${c}">${image?`<img src="${image}" alt="${n}">`:ini(n)}</div><b>${n}</b></div>`).join('');
 
  const promises=["I will keep beaches clean","I will reduce plastic waste","I will respect Pawikan nesting areas","I will join coastal cleanups","I will spread awareness"];
  const pl=document.getElementById('pl');
