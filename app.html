@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pawi's Ocean Cleanup</title>
+<meta name="description" content="Help Pawi the sea turtle clean the ocean in 10 challenging levels.">
+<meta name="theme-color" content="#0b6fa4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pawi Cleanup">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="app-mode">
+<header class="app-bar">
+ <a href="index.html"><img src="assets/images/pawi.png" alt=""><span>Pawi's Ocean Cleanup</span></a>
+ <button class="app-install" id="installBtn" type="button" hidden>📲 Install</button>
+</header>
+<p class="app-hint" id="iosHint" hidden>To install on iPhone or iPad: tap Share, then <b>Add to Home Screen</b>.</p>
+<main id="gameRoot"><p class="app-hint">Loading game…</p></main>
+<script src="js/game.js"></script>
+<script>
+ fetch('sections/game.html')
+  .then(r=>{if(!r.ok)throw new Error('Could not load the game');return r.text()})
+  .then(html=>{document.getElementById('gameRoot').innerHTML=html;window.initPawiGame()})
+  .catch(()=>{document.getElementById('gameRoot').innerHTML='<p class="app-hint">The game could not load. Check your connection and try again.</p>'});
+
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ let installEvent=null;
+ const installBtn=document.getElementById('installBtn');
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installBtn.hidden=false});
+ installBtn.addEventListener('click',async()=>{if(!installEvent)return;installEvent.prompt();await installEvent.userChoice;installEvent=null;installBtn.hidden=true});
+ window.addEventListener('appinstalled',()=>{installBtn.hidden=true});
+ if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById('iosHint').hidden=false;
+</script>
+</body>
+</html>

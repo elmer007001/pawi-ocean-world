@@ -148,11 +148,11 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
   #game .game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;margin-bottom:10px;font-family:Fredoka,sans-serif}
   #game .game-top b{font-size:20px}.game-board{position:relative;height:340px;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#55c1e6,#0876a8 70%,#084f77);touch-action:none}
   .game-board::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#fff8 0 3px,transparent 4px),radial-gradient(circle at 75% 30%,#fff5 0 2px,transparent 3px);background-size:90px 90px;opacity:.8}
-  .game-trash{position:absolute;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:25px;z-index:2;filter:drop-shadow(0 4px 2px #0003);user-select:none}
-  .game-pawi{position:absolute;left:calc(50% - 45px);bottom:12px;width:90px;z-index:3;filter:drop-shadow(0 7px 5px #0004);transition:left .05s linear}
+  .game-item{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:32px;line-height:1;z-index:2;filter:drop-shadow(0 4px 2px #0003);user-select:none;pointer-events:none;will-change:transform}
+  .game-pawi{position:absolute;left:0;bottom:12px;width:90px;z-index:3;filter:drop-shadow(0 7px 5px #0004);will-change:transform;user-select:none;-webkit-user-drag:none;pointer-events:none}
   .game-controls{display:flex;justify-content:center;gap:12px;margin-top:12px}.game-controls button,.game-start{border:0;border-radius:99px;min-width:54px;min-height:48px;font:700 20px Fredoka,sans-serif;cursor:pointer}.game-controls button{background:#fff;color:#0d2b3e}.game-start{background:var(--coral);color:#fff;padding:10px 24px;box-shadow:0 5px 0 #b8391f}.game-controls button:active,.game-start:active{transform:translateY(3px);box-shadow:none}
   #gameStatus{text-align:center;color:#fff;margin:10px 0 0;min-height:28px;font-weight:800}.game-intro{text-align:center;max-width:640px;margin:10px auto 0}
-  @media(max-width:560px){.game-board{height:300px}.game-pawi{width:78px}.game-trash{width:38px;height:38px;font-size:22px}#game .game-shell{padding:10px}}
+  @media(max-width:560px){.game-board{height:300px}.game-pawi{width:78px}.game-item{font-size:28px}#game .game-shell{padding:10px}}
 
 footer{background:var(--abyss);color:#a9cde0;text-align:center;padding:24px 16px;font-size:14px}
 footer b{color:#fff;font-family:Fredoka,sans-serif;font-weight:600}
@@ -166,3 +166,46 @@ footer b{color:#fff;font-family:Fredoka,sans-serif;font-weight:600}
 #gameComplete p{font-size:18px;margin:8px 0 16px}
 #gameLives{color:#ff9f9f;letter-spacing:2px;text-shadow:0 2px 0 #7a2636}.game-over-icon{font-size:72px;line-height:1;margin:14px 0 8px;filter:drop-shadow(0 6px 4px #0004)}#gameOver h3{color:#fff;font-size:38px}#gameOver p{max-width:520px;margin:10px auto 20px;font-size:18px;font-weight:700}
 @media(max-width:560px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.character-card img{width:68px;height:68px}.character-card b{font-size:13px}.game-rules{font-size:14px}.master-badge strong{font-size:20px}}
+
+/* ---- Game upgrade: hazards, power-ups, difficulty, app mode ---- */
+.game-app-link{text-align:center;margin:8px 0 0}.game-app-link a{display:inline-block;background:#063a5c;color:#fff;font:700 16px Fredoka,sans-serif;padding:8px 18px;border-radius:99px;text-decoration:none}.game-app-link a:hover{background:var(--sea)}
+.difficulty-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(560px,100%);margin:10px auto 8px}
+.difficulty-card{position:relative;background:#0b5f8b;border:3px solid transparent;border-radius:16px;padding:10px 6px;cursor:pointer}.difficulty-card input{position:absolute;opacity:0}.difficulty-card b{display:block;font:700 18px Fredoka,sans-serif}.difficulty-card small{display:block;opacity:.85;font-size:13px}
+.difficulty-card:has(input:checked){border-color:var(--sun);background:#0876a8;transform:translateY(-3px)}.difficulty-card:has(input:focus-visible),.character-card:has(input:focus-visible){outline:3px solid #fff}
+.game-best{margin:6px 0 0;font-weight:800}.game-best b{color:var(--sun)}
+#game .game-top-sub{justify-content:center;gap:18px;margin:-4px 0 4px}#game .game-top-sub b{font-size:16px}
+.game-combo{background:#ffffff22;border-radius:99px;padding:1px 12px;transition:transform .15s}.game-combo.hot{background:var(--sun);color:#3b2600;transform:scale(1.08)}
+.game-power{min-width:1px;color:#bff6ff}
+.game-hazard{background:radial-gradient(circle,#ff4a4a55 0 55%,transparent 70%)}
+.game-item.game-power{background:radial-gradient(circle,#fff9 0 45%,transparent 70%);animation:gamePulse .6s ease-in-out infinite alternate}
+@keyframes gamePulse{to{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 4px 2px #0003)}}
+.game-pawi.shielded{filter:drop-shadow(0 0 6px #7ff) drop-shadow(0 0 14px #3cf)}
+.game-pawi.hurt{animation:gameHurt .5s steps(2) 2}@keyframes gameHurt{50%{opacity:.25}}
+.game-board.game-hit{animation:gameShake .3s}@keyframes gameShake{25%{translate:-6px 0}50%{translate:5px 2px}75%{translate:-3px -1px}}
+.game-board.storm{background:linear-gradient(180deg,#3d7c93,#0b5378 65%,#06324d)}
+.game-board.storm::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 18px,#ffffff12 18px 20px);animation:gameRain .5s linear infinite}
+@keyframes gameRain{to{background-position:-40px 0}}
+.game-board.slowmo{box-shadow:inset 0 0 0 4px #bff6ff99}
+.game-board.paused::after{content:"Paused";position:absolute;inset:0;display:grid;place-items:center;background:#04263dcc;color:#fff;font:700 34px Fredoka,sans-serif;z-index:6}
+.game-banner{position:absolute;inset:0;margin:auto;height:fit-content;width:min(86%,420px);z-index:5;background:#04263de6;color:#fff;border:3px solid var(--sun);border-radius:20px;padding:14px 16px;display:grid;gap:4px;animation:gameBanner .35s ease-out;pointer-events:none}
+.game-banner b{font:700 28px Fredoka,sans-serif}.game-banner span{font-weight:800}.game-banner small{opacity:.85}
+@keyframes gameBanner{from{transform:scale(.7);opacity:0}}
+.game-pop{position:absolute;z-index:4;transform:translate(-50%,-50%);font:700 20px Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 #0007;pointer-events:none;animation:gamePop .75s ease-out forwards}
+.game-pop.combo{color:var(--sun);font-size:24px}.game-pop.bad{color:#ffb3b3}.game-pop.good{font-size:30px}
+@keyframes gamePop{to{transform:translate(-50%,-160%);opacity:0}}
+.game-final{font-weight:800;color:var(--sun)}
+.game-controls button{touch-action:none;user-select:none;-webkit-user-select:none}
+#game .game-top small{font:inherit}
+@media(max-width:560px){.difficulty-card b{font-size:15px}.difficulty-card small{font-size:11px}#game .game-top:not(.game-top-sub){display:grid;grid-template-columns:repeat(4,auto);gap:4px}#game .game-top:not(.game-top-sub) b{font-size:16px;display:flex;flex-direction:column;line-height:1.15}#game .game-top small{font:800 11px Nunito,sans-serif;opacity:.8;text-transform:uppercase}#gameLives{letter-spacing:0;font-size:14px}#game .game-top-sub{gap:10px}#game .game-top-sub b{font-size:14px}.game-banner b{font-size:22px}}
+
+/* App (full-screen) mode */
+body.app-mode{min-height:100dvh;background:linear-gradient(180deg,#0b6fa4,#04263d);overscroll-behavior:none}
+.app-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(8px,env(safe-area-inset-top)) 14px 8px;color:#fff}
+.app-bar a{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;text-decoration:none}.app-bar img{width:34px;flex:none}.app-bar span{font:700 20px Fredoka,sans-serif}
+.app-install{border:0;border-radius:99px;background:var(--sun);color:#3b2600;font:700 15px Fredoka,sans-serif;padding:8px 14px;cursor:pointer}
+.app-hint{color:#fff;text-align:center;font-size:14px;margin:0 12px 6px}
+body.app-mode #game{padding:0 8px max(10px,env(safe-area-inset-bottom));background:none!important}
+body.app-mode #game .kicker,body.app-mode #game h2,body.app-mode .game-intro,body.app-mode .game-app-link{display:none}
+body.app-mode #game .game-shell{margin:0 auto;max-width:900px;border-width:4px}
+body.app-mode #gamePlay .game-board{height:calc(100dvh - 300px);min-height:280px}
+.app-bar span{white-space:nowrap}@media(max-width:400px){.app-bar span{font-size:17px}}

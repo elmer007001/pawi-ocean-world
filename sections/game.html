@@ -2,7 +2,8 @@
  <div class="wrap">
   <span class="kicker">10-Level Mini Game</span>
   <h2 style="text-align:center">Pawi's Ocean Cleanup!</h2>
-  <p class="game-intro">Clean the ocean one level at a time and become a <b>Master Pawikan Protector</b>.</p>
+  <p class="game-intro">Clean the ocean one level at a time, dodge the dangers, and become a <b>Master Pawikan Protector</b>.</p>
+  <p class="game-app-link"><a href="app.html">📱 Play full screen or install the game app</a></p>
 
   <div class="game-shell">
    <div class="game-stage" id="gameSetup">
@@ -17,15 +18,24 @@
      <label class="character-card"><input type="radio" name="character" value="pawi-wave"><img src="assets/images/pawi-wave.png" alt="Pawi waving"><b>Pawi Wave</b></label>
     </div>
 
+    <h4>Choose your challenge</h4>
+    <div class="difficulty-grid" role="radiogroup" aria-label="Choose difficulty">
+     <label class="difficulty-card"><input type="radio" name="difficulty" value="easy"><b>🐢 Easy</b><small>5 lives · slower trash</small></label>
+     <label class="difficulty-card"><input type="radio" name="difficulty" value="normal" checked><b>🌊 Normal</b><small>4 lives · more dangers</small></label>
+     <label class="difficulty-card"><input type="radio" name="difficulty" value="hard"><b>🦈 Hard</b><small>3 lives · fast and stormy</small></label>
+    </div>
+    <p class="game-best">Best score: <b id="bestScore">0</b></p>
+
     <div class="game-rules">
-     <h4>Rules</h4>
+     <h4>How to play</h4>
      <ul>
-      <li>Move left and right with the buttons, arrow keys, or by touching the water.</li>
-      <li>Catch the floating trash shown above Pawi.</li>
-      <li>You have 5 lives. Every missed piece costs one life.</li>
-      <li>Complete the level goal before the timer reaches zero.</li>
-      <li>Each level becomes faster and requires more cleanups.</li>
-      <li>Complete all 10 levels to earn the Master Pawikan Protector badge.</li>
+      <li>Move with the arrow keys or A/D, hold the ← → buttons, or drag your finger in the water.</li>
+      <li><b>Catch the trash</b> 🥤🛍️🧴🥡🧃. Every piece you miss costs one life.</li>
+      <li><b>Dodge the dangers</b> 🪝 fishing hooks, 🕸️ ghost nets and 🛢️ oil. Touching one costs a life.</li>
+      <li>Grab power-ups: 🛡️ shield, 🐚 slow motion, 🧲 trash magnet and ❤️ extra life.</li>
+      <li>Catch trash in a row to build a <b>combo</b> and multiply your points.</li>
+      <li>If the timer runs out you lose a life and replay the level. Watch out for <b>storm levels</b> where the current pushes you!</li>
+      <li>Finish all 10 levels to earn the Master Pawikan Protector badge.</li>
      </ul>
     </div>
     <button class="game-start" id="gameStart" type="button">Start Adventure</button>
@@ -33,14 +43,20 @@
 
    <div class="game-stage game-hidden" id="gamePlay">
     <div class="game-top">
-     <b id="levelLabel">Level 1 of 10</b>
-     <b>Lives: <span id="gameLives" aria-label="5 lives">♥ ♥ ♥ ♥ ♥</span></b>
-     <b>Score: <span id="gameScore">0</span>/<span id="levelGoal">5</span></b>
-     <b>Time: <span id="gameTime">25</span>s</b>
+     <b><small>Level</small> <span id="levelLabel">1 / 10</span></b>
+     <b><small>Lives</small> <span id="gameLives" aria-label="4 lives">♥ ♥ ♥ ♥</span></b>
+     <b><small>Cleaned</small> <span><span id="gameCleaned">0</span>/<span id="levelGoal">8</span></span></b>
+     <b><small>Time</small> <span><span id="gameTime">30</span>s</span></b>
+    </div>
+    <div class="game-top game-top-sub">
+     <b>Points: <span id="gamePoints">0</span></b>
+     <b id="gameCombo" class="game-combo">Combo x1</b>
+     <b id="gamePower" class="game-power"></b>
     </div>
     <div class="level-progress" aria-label="Level progress"><i id="levelProgress"></i></div>
     <div class="game-board" id="gameBoard" aria-label="Ocean cleanup game area">
      <img class="game-pawi" id="gamePawi" src="assets/images/pawi.png" alt="Your turtle">
+     <div class="game-banner game-hidden" id="gameBanner"></div>
     </div>
     <div id="gameStatus" aria-live="polite">Get ready!</div>
     <div class="game-controls">
@@ -54,6 +70,7 @@
     <div class="game-over-icon" aria-hidden="true">💔</div>
     <h3>Game Over</h3>
     <p id="gameOverText">You ran out of lives. Would you like to try the ocean cleanup adventure again?</p>
+    <p class="game-final" id="gameOverScore"></p>
     <button class="game-start" id="gameAgain" type="button">Play Again</button>
    </div>
 
@@ -65,6 +82,7 @@
     </div>
     <h3 id="badgeName">Congratulations, Ocean Explorer!</h3>
     <p>You completed all 10 ocean cleanup levels.</p>
+    <p class="game-final" id="gameCompleteScore"></p>
     <button class="game-start" id="gameReplay" type="button">Play Again</button>
    </div>
   </div>
