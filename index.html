@@ -111,6 +111,10 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
    .face{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 clamp(28px,4vw,40px) Fredoka,sans-serif;color:#fff;border:6px solid var(--card);box-shadow:0 6px 0 #0001;margin:0 auto 10px;width:100%;max-width:170px;overflow:hidden}
    .face img{width:100%;height:100%;object-fit:cover}
    .mate b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;line-height:1.2}
+   .mate a{color:inherit;text-decoration:none;display:block}
+   .mate a:hover .face,.mate a:focus-visible .face{transform:translateY(-3px);box-shadow:0 9px 0 #0001}
+   .mate a:focus-visible{outline:3px solid var(--sun);outline-offset:5px;border-radius:18px}
+   .face{transition:transform .2s,box-shadow .2s}
    @media(max-width:820px){.crew{grid-template-columns:repeat(3,minmax(0,1fr))}}
    @media(max-width:460px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
@@ -375,9 +379,15 @@ footer b{color:#fff;font-family:Fredoka,sans-serif;font-weight:600}
 
 <script>
 {
- const crew=[["Joshua Cardines","#ff6b4a","img/joshua.jpg"],["Lille Locaylocay","#2fa84f","img/lille.jpeg"],["Mekaela Patayan","#0b6fa4"],["Russel-an Polintan","#f2a900"],["Riley Bongcawil","#9b5de5"]];
+ const crew=[
+  ["Joshua Cardines","#ff6b4a","img/joshua.jpg","https://www.facebook.com/joshua.cardines.823604/"],
+  ["Lille Locaylocay","#2fa84f","img/lille.jpeg","https://www.facebook.com/lelantwoahnet"],
+  ["Mekaela Patayan","#0b6fa4","img/meka.JPG","https://www.facebook.com/mekaelaambat.patayan?mibextid=wwXIfr&rdid=xQUoJNFres01WEDu&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1HxBjfsUdT%2F%3Fmibextid%3DwwXIfr#"],
+  ["Russel-an Polintan","#f2a900","img/russel.heif","https://www.facebook.com/polintannn?mibextid=wwXIfr&rdid=Nehkd9jhUp9XWKMF&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1ECKjeotEH%2F%3Fmibextid%3DwwXIfr#"],
+  ["Riley Bongcawil","#9b5de5","img/riley.jpg","https://www.facebook.com/ewanshell?rdid=zlFkptV6FfEWt0Wl&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1TrzNV8VL6#"]
+ ];
  const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2);
- document.getElementById('crew').innerHTML=crew.map(([n,c,image])=>`<div class="mate"><div class="face" style="background:${c}">${image?`<img src="${image}" alt="${n}">`:ini(n)}</div><b>${n}</b></div>`).join('');
+ document.getElementById('crew').innerHTML=crew.map(([n,c,image,profile])=>`<div class="mate"><a href="${profile}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${n}'s Facebook profile"><div class="face" style="background:${c}">${image?`<img src="${image}" alt="${n}">`:ini(n)}</div><b>${n}</b></a></div>`).join('');
 
  const promises=["I will keep beaches clean","I will reduce plastic waste","I will respect Pawikan nesting areas","I will join coastal cleanups","I will spread awareness"];
  const pl=document.getElementById('pl');
