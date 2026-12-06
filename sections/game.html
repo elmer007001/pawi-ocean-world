@@ -1,0 +1,63 @@
+<section class="band" id="game" style="background:linear-gradient(180deg,#dff7fc,#96dfef);color:#0d2b3e">
+ <div class="wrap">
+  <span class="kicker">10-Level Mini Game</span>
+  <h2 style="text-align:center">Pawi's Ocean Cleanup!</h2>
+  <p class="game-intro">Clean the ocean one level at a time and become a <b>Master Turtle Protector</b>.</p>
+
+  <div class="game-shell">
+   <div class="game-stage" id="gameSetup">
+    <h3>Prepare for Your Ocean Adventure</h3>
+    <label class="game-name-label" for="playerName">Explorer name</label>
+    <input class="game-name" id="playerName" type="text" maxlength="24" placeholder="Type your name" autocomplete="name">
+
+    <h4>Choose your turtle</h4>
+    <div class="character-grid" role="radiogroup" aria-label="Choose your turtle">
+     <label class="character-card"><input type="radio" name="character" value="pawi" checked><img src="assets/images/pawi.png" alt="Pawi"><b>Pawi</b></label>
+     <label class="character-card"><input type="radio" name="character" value="turtle-brown"><img src="assets/images/turtle-brown.png" alt="Brown turtle"><b>Brown Turtle</b></label>
+     <label class="character-card"><input type="radio" name="character" value="pawi-wave"><img src="assets/images/pawi-wave.png" alt="Pawi waving"><b>Pawi Wave</b></label>
+    </div>
+
+    <div class="game-rules">
+     <h4>Rules</h4>
+     <ul>
+      <li>Move left and right with the buttons, arrow keys, or by touching the water.</li>
+      <li>Catch the floating trash shown above Pawi.</li>
+      <li>Complete the level goal before the timer reaches zero.</li>
+      <li>Each level becomes faster and requires more cleanups.</li>
+      <li>Complete all 10 levels to earn the Master Turtle Protector badge.</li>
+     </ul>
+    </div>
+    <button class="game-start" id="gameStart" type="button">Start Adventure</button>
+   </div>
+
+   <div class="game-stage game-hidden" id="gamePlay">
+    <div class="game-top">
+     <b id="levelLabel">Level 1 of 10</b>
+     <b>Score: <span id="gameScore">0</span>/<span id="levelGoal">5</span></b>
+     <b>Time: <span id="gameTime">25</span>s</b>
+    </div>
+    <div class="level-progress" aria-label="Level progress"><i id="levelProgress"></i></div>
+    <div class="game-board" id="gameBoard" aria-label="Ocean cleanup game area">
+     <img class="game-pawi" id="gamePawi" src="assets/images/pawi.png" alt="Your turtle">
+    </div>
+    <div id="gameStatus" aria-live="polite">Get ready!</div>
+    <div class="game-controls">
+     <button id="gameLeft" type="button" aria-label="Move left">←</button>
+     <button id="gamePause" type="button" aria-label="Pause game">Pause</button>
+     <button id="gameRight" type="button" aria-label="Move right">→</button>
+    </div>
+   </div>
+
+   <div class="game-stage game-hidden" id="gameComplete">
+    <div class="master-badge" aria-label="Master Turtle Protector badge">
+     <span class="badge-rays"></span>
+     <img src="assets/images/pawi.png" alt="Pawi wearing a Master Turtle Protector badge">
+     <div><small>OFFICIAL BADGE</small><strong>Master<br>Turtle Protector</strong></div>
+    </div>
+    <h3 id="badgeName">Congratulations, Ocean Explorer!</h3>
+    <p>You completed all 10 ocean cleanup levels.</p>
+    <button class="game-start" id="gameReplay" type="button">Play Again</button>
+   </div>
+  </div>
+ </div>
+</section>
