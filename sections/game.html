@@ -22,6 +22,7 @@
      <ul>
       <li>Move left and right with the buttons, arrow keys, or by touching the water.</li>
       <li>Catch the floating trash shown above Pawi.</li>
+      <li>You have 5 lives. Every missed piece costs one life.</li>
       <li>Complete the level goal before the timer reaches zero.</li>
       <li>Each level becomes faster and requires more cleanups.</li>
       <li>Complete all 10 levels to earn the Master Turtle Protector badge.</li>
@@ -33,6 +34,7 @@
    <div class="game-stage game-hidden" id="gamePlay">
     <div class="game-top">
      <b id="levelLabel">Level 1 of 10</b>
+     <b>Lives: <span id="gameLives" aria-label="5 lives">♥ ♥ ♥ ♥ ♥</span></b>
      <b>Score: <span id="gameScore">0</span>/<span id="levelGoal">5</span></b>
      <b>Time: <span id="gameTime">25</span>s</b>
     </div>
@@ -46,6 +48,13 @@
      <button id="gamePause" type="button" aria-label="Pause game">Pause</button>
      <button id="gameRight" type="button" aria-label="Move right">→</button>
     </div>
+   </div>
+
+   <div class="game-stage game-hidden" id="gameOver">
+    <div class="game-over-icon" aria-hidden="true">💔</div>
+    <h3>Game Over</h3>
+    <p id="gameOverText">You ran out of lives. Would you like to try the ocean cleanup adventure again?</p>
+    <button class="game-start" id="gameAgain" type="button">Play Again</button>
    </div>
 
    <div class="game-stage game-hidden" id="gameComplete">

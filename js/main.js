@@ -45,17 +45,38 @@ async function loadSections(){
   const gameSetup=document.getElementById('gameSetup');
   const gamePlay=document.getElementById('gamePlay');
   const gameComplete=document.getElementById('gameComplete');
+  const gameOver=document.getElementById('gameOver');
   const levelGoals=[5,6,7,8,9,10,11,12,13,15];
-  let level=1,score=0,timeLeft=25,running=false,paused=false,spawnTimer=null,timer=null,trash=[],pawiX=0,playerName='Explorer';
+  let level=1,score=0,lives=5,timeLeft=25,running=false,paused=false,spawnTimer=null,timer=null,trash=[],pawiX=0,playerName='Explorer';
 
   const boardWidth=()=>gameBoard.clientWidth;
   const setPawi=()=>{pawiX=Math.max(0,Math.min(boardWidth()-gamePawi.offsetWidth,pawiX));gamePawi.style.left=pawiX+'px'};
   const movePawi=(amount)=>{if(running&&!paused){pawiX+=amount;setPawi()}};
   const clearTrash=()=>{trash.forEach(t=>{clearInterval(t.timer);t.element.remove()});trash=[]};
 
-  function setCharacter(image){gamePawi.src=`assets/images/${image}.png`;}
+  function setCharacter(image){gamePawi.src=`assets/images/${image}.png`;} 
+
+  function updateLives(){
+   const hearts='♥ '.repeat(lives).trim();
+   const gameLives=document.getElementById('gameLives');
+   gameLives.textContent=lives>0?hearts:'No lives';
+   gameLives.setAttribute('aria-label',`${lives} ${lives===1?'life':'lives'} remaining`);
+  }
+
+  function showGameOver(){
+   running=false;paused=false;clearInterval(spawnTimer);clearInterval(timer);clearTrash();
+   gamePlay.classList.add('game-hidden');gameOver.classList.remove('game-hidden');
+   document.getElementById('gameOverText').textContent=`Game over, ${playerName}! You ran out of lives. Would you like to play again?`;
+  }
+
+  function loseLife(){
+   lives--;updateLives();
+   if(lives<=0){showGameOver();return}
+   gameStatus.textContent=`Missed it! ${lives} ${lives===1?'life':'lives'} left.`;
+  }
 
   function startLevel(){
+   updateLives();
    clearTrash();score=0;running=true;paused=false;
    const goal=levelGoals[level-1];timeLeft=Math.max(15,26-level);
    gameScore.textContent='0';document.getElementById('levelGoal').textContent=goal;document.getElementById('gameTime').textContent=timeLeft;
@@ -99,7 +120,7 @@ async function loadSections(){
     if(ir.left<pr.right&&ir.right>pr.left&&ir.top<pr.bottom&&ir.bottom>pr.top){
      clearInterval(timerId);item.remove();trash=trash.filter(t=>t.element!==item);score++;gameScore.textContent=score;
      if(score>=levelGoals[level-1])winLevel();
-    }else if(y>gameBoard.clientHeight){clearInterval(timerId);item.remove();trash=trash.filter(t=>t.element!==item)}
+    }else if(y>gameBoard.clientHeight){clearInterval(timerId);item.remove();trash=trash.filter(t=>t.element!==item);loseLife()}
    },20);trash.push({element:item,timer:timerId})
   }
 
@@ -112,9 +133,10 @@ async function loadSections(){
   gameStart.addEventListener('click',()=>{
    playerName=document.getElementById('playerName').value.trim()||'Explorer';
    const selected=document.querySelector('input[name="character"]:checked');
-   setCharacter(selected?selected.value:'pawi');level=1;gameSetup.classList.add('game-hidden');gamePlay.classList.remove('game-hidden');gameComplete.classList.add('game-hidden');startLevel();
+   setCharacter(selected?selected.value:'pawi');level=1;lives=5;updateLives();gameSetup.classList.add('game-hidden');gamePlay.classList.remove('game-hidden');gameComplete.classList.add('game-hidden');gameOver.classList.add('game-hidden');startLevel();
   });
-  document.getElementById('gameReplay').addEventListener('click',()=>{gameComplete.classList.add('game-hidden');gameSetup.classList.remove('game-hidden');level=1;score=0});
+  document.getElementById('gameReplay').addEventListener('click',()=>{gameComplete.classList.add('game-hidden');gameSetup.classList.remove('game-hidden');level=1;score=0;lives=5;updateLives()});
+  document.getElementById('gameAgain').addEventListener('click',()=>{gameOver.classList.add('game-hidden');gameSetup.classList.remove('game-hidden');level=1;score=0;lives=5;updateLives()});
   window.addEventListener('resize',setPawi);setPawi();
 }
 
